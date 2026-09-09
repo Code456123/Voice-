@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ── Khata Design System ─────────────────────────────────────────── */
+
+:root {
+  /* Named palette — khata ledger theme */
+  --khata-paper:    #F5F0E8;   /* ledger paper cream */
+  --khata-ink:      #1E2B5E;   /* deep indigo ink */
+  --khata-rule:     #D4C9B0;   /* faint rule-line colour */
+  --khata-marigold: #E8A020;   /* amounts owed, highlight */
+  --khata-green:    #2D7A4F;   /* repaid / positive */
+  --khata-card:     #FDFAF4;   /* slightly whiter card bg */
+  --khata-muted:    #7A6E58;   /* muted text on cream */
+  --khata-dark:     #12193A;   /* darkest ink */
+  --khata-border:   #C8BDA4;   /* border colour */
+  --khata-user-bg:  #1E2B5E;   /* user message bubble */
+  --khata-user-fg:  #F5F0E8;   /* user message text */
+  --khata-asst-bg:  #FDFAF4;   /* assistant message bubble */
+  --khata-asst-fg:  #12193A;   /* assistant message text */
+
+  /* Background & foreground overrides for Tailwind */
+  --background: var(--khata-paper);
+  --foreground: var(--khata-ink);
+
+  /* Ruled ledger line gradient — used on khata rows */
+  --ledger-lines: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    var(--khata-rule) 31px,
+    var(--khata-rule) 32px
+  );
+}
+
+/* Prevent dark-mode override from the scaffold — we manage our own theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--khata-paper);
+    --foreground: var(--khata-ink);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+/* ── Base styles ─────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--khata-paper);
+  color: var(--khata-ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar styling (Webkit) ──────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--khata-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--khata-rule);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--khata-muted);
+}
+
+/* ── Animations ──────────────────────────────────────────────────── */
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50%       { opacity: 1;   transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ── Utility classes ─────────────────────────────────────────────── */
+
+.animate-fade-slide {
+  animation: fadeSlideIn 0.25s ease-out both;
+}
+
+/* Ledger row striping */
+.ledger-row {
+  border-bottom: 1px solid var(--khata-rule);
+  position: relative;
+}
+
+.ledger-row:last-child {
+  border-bottom: none;
+}
+
+/* Rupee amount emphasis */
+.amount-display {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Typing indicator dots */
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--khata-muted);
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Khata panel background with ledger ruled lines */
+.khata-ruled {
+  background-image: var(--ledger-lines);
+  background-size: 100% 32px;
+}
