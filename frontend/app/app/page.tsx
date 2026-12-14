@@ -3,14 +3,13 @@
 import { useState } from "react";
 import { ChatPanel } from "@/components/ChatPanel";
 import { KhataPanel } from "@/components/KhataPanel";
-import type { ActionType } from "@/types";
 
 /**
  * Dukaan Saathi — App page (chat + khata, accessible at /app)
  * Two-panel layout: Chat (left) | Khata ledger (right)
  */
 export default function AppPage() {
-  const [lastAction, setLastAction] = useState<ActionType>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   return (
     <div
@@ -98,7 +97,7 @@ export default function AppPage() {
             </a>
           </div>
           <div className="flex-1 overflow-hidden">
-            <ChatPanel onAction={setLastAction} />
+            <ChatPanel onAction={() => setRefreshKey((key) => key + 1)} />
           </div>
         </div>
 
@@ -107,7 +106,7 @@ export default function AppPage() {
           className="flex flex-col flex-1 overflow-hidden md:w-[42%]"
           style={{ borderLeft: "1px solid var(--khata-border)" }}
         >
-          <KhataPanel lastAction={lastAction} />
+          <KhataPanel refreshKey={refreshKey} />
         </div>
       </div>
 

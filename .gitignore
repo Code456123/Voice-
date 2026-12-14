@@ -16,8 +16,11 @@ env/
 
 # Local application data
 backend/dukaan.db
+backend/dukaan.db-wal
+backend/dukaan.db-shm
 *.sqlite
 *.sqlite3
+*.log
 
 # Node / Next.js
 node_modules/

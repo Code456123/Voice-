@@ -24,9 +24,40 @@ export interface SummaryData {
   sale_count: number;
   total_sales: number;
   total_outstanding: number;
+  credit_given_today: number;
+  payments_received_today: number;
 }
 
 export interface CreditEntry {
   customer_name: string;
   balance: number;
+  balance_limit: number;
+}
+
+export interface LedgerTransaction {
+  id: number;
+  type: "sale" | "credit_given" | "payment_received";
+  customer_name: string | null;
+  item: string | null;
+  quantity: string | null;
+  amount: number;
+  transaction_type: "given" | "repaid" | null;
+  created_at: string;
+  note: string | null;
+}
+
+export interface CustomerHistory {
+  status: "ok";
+  customer_name: string;
+  balance: number;
+  balance_limit: number;
+  transactions: Array<{
+    id: number;
+    customer_name: string;
+    type: "credit_given" | "payment_received";
+    amount: number;
+    transaction_type: "given" | "repaid";
+    note: string | null;
+    created_at: string;
+  }>;
 }

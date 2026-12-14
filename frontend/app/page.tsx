@@ -97,7 +97,7 @@ export default function LandingPage() {
         }}
           onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(34,197,94,0.28)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(34,197,94,0.7)"; }}
           onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "rgba(34,197,94,0.15)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(34,197,94,0.4)"; }}>
-          Login / Sign Up
+          Open the App
         </Link>
       </header>
 
@@ -155,7 +155,7 @@ export default function LandingPage() {
             fontSize: "clamp(0.875rem, 1.6vw, 1rem)", color: "rgba(253,248,240,0.62)",
             lineHeight: 1.65, margin: "0 0 2rem 0", maxWidth: "440px",
           }}>
-            Stock check, udhaar, sales, supplier payment —{" "}sab kuch bas aapki awaaz par.
+            Sales, udhaar, customer balances aur roz ka hisaab —{" "}mic dabakar apni awaaz mein poochhiye.
           </p>
 
           {/* CTA */}
@@ -204,7 +204,7 @@ export default function LandingPage() {
                   boxShadow: "0 0 6px #22c55e",
                   animation: "recPulse 1.5s ease-in-out infinite",
                 }} />
-                <span style={{ fontSize: "0.65rem", fontWeight: 700, color: "#22c55e", letterSpacing: "0.1em" }}>LIVE</span>
+                <span style={{ fontSize: "0.65rem", fontWeight: 700, color: "#22c55e", letterSpacing: "0.1em" }}>EXAMPLE</span>
               </div>
               <div style={{ flex: 1 }} />
               <span style={{
@@ -292,7 +292,7 @@ export default function LandingPage() {
               </div>
             </div>
             <p style={{ margin: 0, fontSize: "0.8rem", fontWeight: 600, color: "#4ade80" }}>
-              {micActive ? "Main sun raha hoon..." : "Tap to Speak"}
+              {micActive ? "App kholkar mic dabaiye" : "Tap to open"}
             </p>
           </div>
         </Link>
@@ -593,12 +593,12 @@ export default function LandingPage() {
                 kaun udhaar leke gaya, kitna baaki hai, aaj kitni bikri hui.
                 Ek notebook, jo sirf unhi ko samajh aata hai.{" "}
                 <span style={{ color: "#fdf8f0", fontStyle: "normal", fontWeight: 600 }}>Dukaan Saathi ye burden unke kaandhon se utaata hai</span>{" "}
-                — bina app khole, bina form bhare.{" "}
-                <span style={{ color: "#4ade80", fontStyle: "normal" }}>Bas boliye, aur ho jaayega.</span>
+                — app kholiye, mic dabaiye aur boliye.{" "}
+                <span style={{ color: "#4ade80", fontStyle: "normal" }}>Ledger update hone par app confirmation dikhata hai.</span>
               </p>
               <div style={{ width: "40px", height: "1px", background: "rgba(34,197,94,0.35)", margin: "0 0 1.5rem" }} />
               <p style={{ fontSize: "0.78rem", color: "rgba(253,248,240,0.3)", letterSpacing: "0.02em", margin: "0 0 2rem 0" }}>
-                🔒 Aapka data aapke paas hi rehta hai — local aur private.
+                Ledger local SQLite mein save hota hai. Chat Groq ko aur TTS text Microsoft Edge TTS ko bheja jaata hai.
               </p>
               <a href="/app" style={{
                 display: "inline-flex", alignItems: "center", gap: "8px",
@@ -637,7 +637,7 @@ export default function LandingPage() {
                   padding: "5px 11px",
                 }}>
                   <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#22c55e", boxShadow: "0 0 6px #22c55e", animation: "recPulse 1.5s infinite" }} />
-                  <span style={{ fontSize: "0.62rem", fontWeight: 700, color: "#4ade80", letterSpacing: "0.06em" }}>VOICE ACTIVE</span>
+                  <span style={{ fontSize: "0.62rem", fontWeight: 700, color: "#4ade80", letterSpacing: "0.06em" }}>VOICE-FIRST WORKFLOW</span>
                 </div>
                 <img
                   src="/duk.png"
@@ -722,7 +722,7 @@ export default function LandingPage() {
         padding: "1.5rem 2rem", textAlign: "center",
       }}>
         <p style={{ margin: 0, fontSize: "0.75rem", color: "rgba(253,248,240,0.2)" }}>
-          © 2025 Dukaan Saathi · Made with ❤️ for kirana owners across India
+          © 2026 Dukaan Saathi · Made with ❤️ for kirana owners across India
         </p>
       </footer>
     </div>
@@ -744,7 +744,7 @@ const FEATURE_CARDS = [
     img: "/feat-voice.jpg",
     icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /><line x1="2" y1="9" x2="2" y2="15" /><line x1="5" y1="6" x2="5" y2="18" /><line x1="22" y1="9" x2="22" y2="15" /><line x1="19" y1="6" x2="19" y2="18" /></svg>,
     title: "Voice Se Sales Log Karo",
-    desc: "Bas boliye 'sugar becha 40 rupaye mein' — Dukaan Saathi khud note kar lega. Koi button nahi, koi typing nahi.",
+    desc: "Mic dabakar boliye 'sugar becha 40 rupaye mein' — Dukaan Saathi sale ko ledger mein note karega.",
   },
   {
     img: "/feat-udhaar.jpg",
@@ -799,7 +799,7 @@ const HOW_STEPS = [
   {
     img: "/how-khata.jpg",
     title: "Khata Khud Update Hota Hai",
-    desc: "Aapka ledger real-time update hota hai — bina kuch type kiye, bilkul seedha khate mein",
+    desc: "Nayi entry ke baad khata panel refresh hota hai — bina manually ledger khole.",
     mockup: (
       <div>
         <div style={{ fontSize: "0.6rem", color: "rgba(253,248,240,0.35)", marginBottom: "6px" }}>UDHAAR BAAKI</div>
@@ -819,19 +819,19 @@ const HOW_STEPS = [
 const FAQS = [
   {
     q: "Kya mera data safe hai?",
-    a: "Haan, bilkul. Aapka sara data aapke apne device par local SQLite database mein store hota hai. Koi cloud nahi, koi third-party server nahi — sirf aapka data, aapke paas.",
+    a: "Ledger backend machine ke local SQLite database mein save hota hai. Chat text Groq ko, TTS text Microsoft Edge TTS ko, aur speech recognition browser ke provider ko process karne ke liye bheja ja sakta hai. Production use se pehle in providers ki privacy terms dekhein.",
   },
   {
     q: "Kya ye Hindi aur English dono samajhta hai?",
-    a: "Haan, jaise aap bolte hain waise hi baat kar sakte hain. 'Sugar becha 40 rupaye mein' bhi chalega, '500g sugar sold for 40 rupees' bhi. Mixed bolna bhi theek hai — 'Ramesh ko 200 udhaar diya' naturally samajhta hai.",
+    a: "Hindi/Hinglish, English aur kai Indian languages select kar sakte hain. Speech recognition selected browser language par chalta hai; language automatic detect nahi hoti. Text chat mixed Hindi-English samajhne ki koshish karta hai.",
   },
   {
     q: "Internet chahiye kya?",
-    a: "Haan, abhi Groq AI ke liye internet chahiye — lekin sirf AI request ke liye. Aapka data kabhi bahar nahi jaata. Offline mode Phase 2 mein aayega.",
+    a: "Haan. Groq chat, browser speech recognition aur Edge TTS ke liye internet chahiye. Ledger local SQLite mein store hota hai, par chat aur speech services ko process karne ke liye text/audio mil sakta hai.",
   },
   {
     q: "Kitna time lagta hai seekhne mein?",
-    a: "Literally zero. Koi training nahi, koi onboarding nahi. Bas app kholiye aur boliye jaise kisi insaan se bol rahe ho. Pehli hi baar mein kaam karta hai.",
+    a: "Mic permission dein, language select karein, phir mic dabakar boliye. Recognition quality browser, microphone aur network par depend karti hai.",
   },
 ];
 
